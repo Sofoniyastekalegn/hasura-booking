@@ -1,0 +1,59 @@
+
+
+
+input_objects:
+- name: LoginInput
+  fields:
+  - name: email
+    type: String!
+  - name: password
+    type: String!
+
+- name: RegisterInput
+  fields:
+  - name: email
+    type: String!
+  - name: password
+    type: String!
+  - name: name
+    type: String!
+
+- name: PaymentInput
+  fields:
+  - name: amount
+    type: String!
+  - name: currency
+    type: String!
+  - name: email
+    type: String!
+  - name: tx_ref
+    type: String!
+
+objects:
+- name: LoginResponse
+  fields:
+  - name: token
+    type: String!
+  - name: user
+    type: User!
+
+- name: RegisterResponse
+  fields:
+  - name: message
+    type: String!
+  - name: user_id
+    type: Int!
+
+- name: UploadResponse
+  fields:
+  - name: url
+    type: String!
+  - name: filename
+    type: String!
+
+- name: PaymentResponse
+  fields:
+  - name: checkout_url
+    type: String!
+  - name: reference
+    type: String!

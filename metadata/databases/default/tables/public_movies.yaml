@@ -1,0 +1,47 @@
+
+
+
+table:
+  name: movies
+  schema: public
+select_permissions:
+- role: user
+  permission:
+    columns:
+    - id
+    - title
+    - description
+    - duration
+    - director_id
+    - featured_image_url
+    - trailer_url
+    - release_date
+    - rating
+    - total_ratings
+    - created_at
+    - updated_at
+insert_permissions:
+- role: admin
+  permission:
+    columns:
+    - title
+    - description
+    - duration
+    - director_id
+    - featured_image_url
+    - trailer_url
+    - release_date
+update_permissions:
+- role: admin
+  permission:
+    columns:
+    - title
+    - description
+    - duration
+    - director_id
+    - featured_image_url
+    - trailer_url
+    - release_date
+delete_permissions:
+- role: admin
+  permission: {}

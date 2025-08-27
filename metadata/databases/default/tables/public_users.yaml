@@ -1,0 +1,51 @@
+
+
+
+table:
+  name: users
+  schema: public
+select_permissions:
+- role: user
+  permission:
+    columns:
+    - id
+    - email
+    - name
+    - role
+    - created_at
+    - updated_at
+    filter:
+      id:
+        _eq: X-Hasura-User-Id
+insert_permissions:
+- role: user
+  permission:
+    check:
+      role:
+        _eq: user
+    columns:
+    - email
+    - password
+    - name
+    - role
+update_permissions:
+- role: user
+  permission:
+    columns:
+    - name
+    - email
+    filter:
+      id:
+        _eq: X-Hasura-User-Id
+- role: admin
+  permission:
+    columns:
+    - id
+    - email
+    - name
+    - role
+    - created_at
+    - updated_at
+delete_permissions:
+- role: admin
+  permission: {}

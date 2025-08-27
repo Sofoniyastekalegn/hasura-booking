@@ -1,0 +1,67 @@
+
+
+
+- name: login
+  definition:
+    kind: synchronous
+    handler: http://localhost:8080/api/auth/login
+    forward_client_headers: true
+    headers:
+    - name: Content-Type
+      value: application/json
+  type: mutation
+  arguments:
+  - name: email
+    type: String!
+  - name: password
+    type: String!
+  output_type: LoginResponse
+
+- name: register
+  definition:
+    kind: synchronous
+    handler: http://localhost:8080/api/auth/register
+    forward_client_headers: true
+    headers:
+    - name: Content-Type
+      value: application/json
+  type: mutation
+  arguments:
+  - name: email
+    type: String!
+  - name: password
+    type: String!
+  - name: name
+    type: String!
+  output_type: RegisterResponse
+
+- name: upload_movie_image
+  definition:
+    kind: synchronous
+    handler: http://localhost:8080/api/upload/movie-images
+    forward_client_headers: true
+  type: mutation
+  arguments:
+  - name: image
+    type: Upload!
+  output_type: UploadResponse
+
+- name: initiate_payment
+  definition:
+    kind: synchronous
+    handler: http://localhost:8080/api/payment/initiate
+    forward_client_headers: true
+    headers:
+    - name: Content-Type
+      value: application/json
+  type: mutation
+  arguments:
+  - name: amount
+    type: String!
+  - name: currency
+    type: String!
+  - name: email
+    type: String!
+  - name: tx_ref
+    type: String!
+  output_type: PaymentResponse
